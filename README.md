@@ -53,6 +53,7 @@ diag_quick.sh 3 --log    # now + last 3 hours, save to $DIAG_LOG_DIR (default ~/
 | `diag_sql_info.sh <sql_id> [days=7]` | full SQL text, cursor stats per execution, AWR history by day / plan |
 | `diag_sql_plan.sh <sql_id>` | execution plan from cursor cache, or from AWR if cursor is gone |
 | `diag_table_indexes.sh <OWNER> <TABLE>` | table / column stats, indexes, columns without index, FK without index |
+| `diag_index_fragmentation.sh <OWNER> <TABLE> <INDEX> [buckets=10] [sample=100]` | leaf blocks density by key range: rows / bytes per block, % free; finds almost empty parts after mass deletes (rebuild / coalesce candidates). One index fast full scan, no `ANALYZE ... VALIDATE STRUCTURE`; on a big index use sample < 100 |
 
 ### Typical flow
 
